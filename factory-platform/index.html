@@ -32,6 +32,22 @@
 .nessent-person img{flex:0 0 42px}
 .avatar-fallback{display:none;place-items:center;flex:0 0 42px;width:42px;height:42px;border-radius:50%;font-style:normal;font-weight:800;font-size:15px;color:#f4dfc6;background:linear-gradient(145deg,#9d3438,#4a2425);border:2px solid #c49a70}
 
+ 
+/* Unified NESSENT button system: desktop */
+button{font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.btn{min-height:38px;padding:9px 15px!important;border:1px solid #8b292d!important;border-radius:9px!important;background:linear-gradient(135deg,#922d32,#6e1d23)!important;color:#fff!important;font-size:12px!important;font-weight:750!important;letter-spacing:.15px;box-shadow:0 4px 12px #67212720!important;transition:transform .16s ease,filter .16s ease,box-shadow .16s ease!important}
+.btn:hover{transform:translateY(-1px);filter:brightness(1.05);box-shadow:0 6px 16px #6721272b!important}
+.btn:active{transform:translateY(0) scale(.99);filter:brightness(.94)}
+.btn.alt{background:#fff!important;color:#762329!important;border:1px solid #ddc9b7!important;box-shadow:0 2px 7px #2a17140a!important}
+.btn.green{background:linear-gradient(135deg,#496f5c,#315443)!important;border-color:#496f5c!important}
+.nav{display:flex!important;align-items:center;gap:9px;width:100%!important;min-height:40px;padding:9px 12px!important;margin:2px 0!important;border:1px solid transparent!important;border-radius:9px!important;background:transparent!important;color:#d7ceca!important;text-align:left!important;font-size:13px!important;line-height:1.35;box-shadow:none!important}
+.nav span{flex:0 0 22px;width:22px!important;text-align:center;color:#d5ae83!important;font-size:14px}
+.nav:hover{background:#ffffff0b!important;color:#fff!important}
+.nav.active{background:linear-gradient(90deg,#542629,#352123)!important;border-color:#76504a!important;color:#fff0dc!important;box-shadow:inset 3px 0 #d7ad77!important}
+.nav.active span{color:#f0c78e!important}
+.modulegrid .module{cursor:pointer;border-radius:13px!important;box-shadow:0 6px 18px #21181914;transition:transform .16s ease,filter .16s ease}
+.modulegrid .module:hover{transform:translateY(-2px);filter:brightness(1.06)}
+
 </style></head>
 <body>
 <header class="top"><div class="brand">NESSENT 奈施特 <span style="font-size:12px;color:#7d8ba1;font-weight:500">GERMANY ELECTRIC GROUP</span></div><span class="tag">NESSENT 企业专属演示</span><div class="right"><a class="btn alt" href="./mobile/index.html" style="text-decoration:none;display:inline-block">手机版演示 ↗</a><span class="sub">演示企业：德国 NESSENT 奈施特电气集团</span><button class="btn alt" onclick="resetDemo()">重置演示数据</button><button class="btn" onclick="toast('演示模式：数据保存在当前浏览器')">演示说明</button></div></header>
