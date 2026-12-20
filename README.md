@@ -52,3 +52,23 @@ const CONFIG = { BRAND: '数字员工工作台', API_BASE: '' };
 
 ## 当前边界
 这是可交互的产品原型，不是已接入真实模型或真实社媒发布的生产系统。模型名称和渠道连接状态是演示配置，需由真实后端替换。
+
+
+## 智链出海 · 工厂 AI 全链路工作站
+
+本仓库新增 `factory-platform/` 演示站，覆盖出海营销、销售 CRM、AI 数字员工、工厂运营、经营驾驶舱，并新增 **AI短视频创作工坊**（分镜、提示词与任务队列演示）。
+
+### 在线演示
+部署完成后访问： https://wukongzhou.github.io/ai-employee-workbench/
+
+### 本地运行
+直接打开 `factory-platform/index.html`，或在仓库根目录运行：
+
+```bash
+python -m http.server 8080
+```
+
+然后访问 `http://localhost:8080/factory-platform/`。
+
+### 当前能力边界
+这是公开可访问的前端交互原型。业务数据为模拟数据，表单和生成按钮不会真实调用模型、视频生成平台、社媒渠道、ERP/MES或工厂设备。AI短视频工坊目前可生成演示分镜和提示词；真实视频渲染需后端服务、视频模型API与安全密钥管理。禁止把API Key写入前端或提交到仓库。
