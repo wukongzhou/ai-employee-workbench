@@ -1,0 +1,10 @@
+{
+  "name": "nessent-workspace-interaction-tests",
+  "private": true,
+  "scripts": {
+    "test": "node tests/interactions.cjs"
+  },
+  "devDependencies": {
+    "playwright": "1.66.1"
+  }
+}
