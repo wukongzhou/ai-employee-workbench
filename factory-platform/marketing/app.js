@@ -13,7 +13,7 @@
     ['产品文案','根据产品资料生成推广文案'],['短视频脚本','生成镜头、画面与旁白'],['渠道改写','适配不同渠道的内容形式'],
     ['品牌审核','检查品牌名称与待核实的表述'],['推广策划','生成阶段目标与内容安排'],['多语言草稿','生成待人工审核的翻译任务']
   ];
-  const pages = ['营销总览','国内推广矩阵','内容创作','推广排期','模型与技能','API 接口','海外推广接口','效果分析','视频生成'];
+  const pages = ['营销总览','国内推广矩阵','内容创作','推广排期','模型与技能','API 接口','海外推广接口','效果分析','视频生成','AI 独立站','AI SEO','AI GEO','AI 线索获客','AI 智能客服','客户管理','客户跟进','图片创作','参考内容创作','数字人口播','数字人直播'];
   const key='nessent-marketing-demo-v1';
   const seed=()=>({drafts:[],queue:[],models:[{name:'GPT 演示模型',type:'模拟'},{name:'Gemini 演示模型',type:'模拟'},{name:'国内模型演示',type:'模拟'}],enabled:[],apis:[]});
   let state;
@@ -33,10 +33,10 @@
   const button=(label,action,extra='',secondary=false)=>'<button '+(secondary?'class="secondary"':'')+' data-action="'+action+'" data-value="'+esc(extra)+'">'+label+'</button>';
   function show(p){page=p;render();window.scrollTo(0,0)}
   function render(){
-    nav.innerHTML=pages.map(p=>'<button class="'+(p===page?'active':'')+'" data-action="page" data-value="'+p+'">'+p+'</button>').join('');
+    nav.innerHTML=window.NessentWorkspace.navigation(pages,page);
     let h='';
     if(page===pages[0]){
-      h=hero('NESSENT 营销推广工作站','国内渠道协同推广 · 内容创作 · 推广排期 · 海外接口预留');
+      h=window.NessentWorkspace.home();
       h+=panel('工作区概览','<div class="grid">'+[['国内渠道',channels.length],['内容草稿',state.drafts.length],['推广任务',state.queue.length],['海外接口',overseas.length]].map(x=>'<div class="tile"><small>'+x[0]+'</small><strong style="font-size:28px">'+x[1]+'</strong></div>').join('')+'</div>');
       h+=panel('演示快捷入口','<div class="actions">'+pages.slice(1).map(p=>button(p,'page',p,true)).join('')+'</div>');
       h+=panel('演示说明','<p class="muted">本工作站使用模拟渠道、模型和效果数据。生成、排期和发布记录保存在当前浏览器，不会向第三方平台发送内容。</p>'+button('重置演示数据','reset','',true));
@@ -71,6 +71,8 @@
       h+=panel('海外渠道', '<div class="grid">'+overseas.map(c=>'<div class="tile"><strong>'+esc(c[0])+'</strong><small>'+esc(c[1])+' · 待接入</small>'+button('创建草稿','overseas',c[0],true)+'</div>').join('')+'</div>');
     } else if(page===pages[8]){
       h=hero(page,'选择内容和视频模型，生成可预览的视频。')+window.NessentVideo.render(state.drafts);
+    } else if(pages.indexOf(page)>=9){
+      h=window.NessentWorkspace.render(page);
     } else {
       h=hero(page,'查看模拟推广效果和本地任务统计。');
       h+=panel('示例效果数据','<p class="muted">下列为固定模拟数据，仅用于演示。</p>'+channels.slice(0,6).map((c,i)=>'<div class="record"><div class="row"><b>'+esc(c[0])+'</b><span>'+[12400,9800,18600,6300,11200,7400][i].toLocaleString()+' 次曝光</span></div><div style="height:8px;background:#eee;border-radius:8px"><div style="height:100%;background:#89282f;border-radius:8px;width:'+ [67,53,100,34,60,40][i] +'%"></div></div></div>').join(''));
@@ -87,6 +89,17 @@
     const b=e.target.closest('[data-action]');if(!b)return;
     const a=b.dataset.action,v=b.dataset.value,i=Number(v);
     if(a==='page')return show(v);
+    if(a==='bot-task'){
+      const task=document.getElementById('botRequest').value.trim();
+      if(!task)return notify('请描述业务需求');
+      const target=window.NessentWorkspace.route(task);
+      sessionStorage.setItem('nessent-bot-task',task);show(target);
+      if(target==='内容创作')document.getElementById('topic').value=task;
+      if(target==='视频生成'){document.getElementById('videoPrompt').value=task;sessionStorage.removeItem('nessent-bot-task')}
+      if(target==='内容创作')sessionStorage.removeItem('nessent-bot-task');
+      return;
+    }
+    if(a==='suggest-task'){document.getElementById('botRequest').value=v;document.getElementById('botRequest').focus();return}
     if(a==='channel'){show(pages[2]);document.getElementById('channel').value=channels[i][0];return}
     if(a==='overseas'){show(pages[2]);document.getElementById('channel').value=v;return}
     if(a==='video-draft'){show(pages[8]);window.NessentVideo.select(i);return}
