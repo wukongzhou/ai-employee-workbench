@@ -1,0 +1,9 @@
+{
+  "name": "NESSENT 营销推广工作站",
+  "short_name": "营销工作站",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f5f2ef",
+  "theme_color": "#492124"
+}
