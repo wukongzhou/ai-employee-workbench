@@ -132,3 +132,44 @@ canvas,video{max-width:100%;height:auto}
   nav button.active{border-left:3px solid var(--red);padding-left:8px}
   #navBackdrop:not([hidden]){display:block;position:fixed;inset:57px 0 0;width:100%;height:calc(100% - 57px);border:0;border-radius:0;background:#20242c66;z-index:6}
 }
+
+/* Raised controls throughout the workspace */
+button:where(:not(#navBackdrop)){
+  background:linear-gradient(180deg,#a44755 0%,#862b39 58%,#722432 100%);
+  color:#fff;border:1px solid #782533;border-radius:10px;
+  box-shadow:inset 0 1px 0 #ffffff45,0 3px 0 #62202c,0 5px 10px #61233228;
+  transition:transform .15s ease,box-shadow .15s ease,background .15s ease;
+}
+button:where(:not(#navBackdrop)):hover:not(:disabled){filter:none;transform:translateY(-1px);box-shadow:inset 0 1px 0 #ffffff55,0 4px 0 #62202c,0 7px 13px #61233230}
+button:where(:not(#navBackdrop)):active:not(:disabled){transform:translateY(2px);box-shadow:inset 0 1px 3px #43202a45,0 1px 2px #43202a25}
+button.secondary,.suggestion,.text-action,.promotion-tabs button:not(.selected),
+nav button:not(.active),#searchResults button,#mobileNavToggle{
+  background:linear-gradient(180deg,#fff 0%,#f7f7fa 100%);
+  color:#65313c;border:1px solid #d7d9e0;
+  box-shadow:inset 0 1px 0 #fff,0 2px 0 #d6d8e0,0 4px 8px #30374713;
+}
+button.secondary:hover,.suggestion:hover,.text-action:hover,.promotion-tabs button:not(.selected):hover,
+nav button:not(.active):hover,#searchResults button:hover,#mobileNavToggle:hover{
+  background:linear-gradient(180deg,#fff,#f5e8ec);color:var(--red-dark);
+  box-shadow:inset 0 1px 0 #fff,0 3px 0 #d8c2c9,0 5px 9px #62374620;
+}
+nav button{margin:5px 0;border-radius:10px}
+nav button.active,.promotion-tabs button.selected{
+  background:linear-gradient(180deg,#a34b5b,#792737);color:#fff;border:1px solid #742534;
+  box-shadow:inset 0 1px 0 #ffffff45,0 3px 0 #61202c,0 5px 9px #61233225;
+  padding-left:11px;
+}
+nav button.active svg{color:#fff}
+.tool-card{background:linear-gradient(155deg,#fff 35%,var(--tint));color:var(--ink);border-color:#dce0e8;
+  box-shadow:inset 0 1px 0 #fff,0 3px 0 #d9dce4,0 6px 12px #30374716}
+.tool-card:hover{box-shadow:inset 0 1px 0 #fff,0 4px 0 #d9dce4,0 8px 14px #30374722}
+button:disabled{opacity:.58;cursor:default;transform:none}
+.panel .channel-choices input[type="checkbox"]{appearance:none;flex:none;width:19px;height:19px;min-height:0;
+  padding:0;margin:0 3px 0 0;border:1px solid #c2c5ce;border-radius:5px;
+  background:linear-gradient(#fff,#f1f2f5);box-shadow:inset 0 1px 2px #33384618,0 1px 0 #d0d3dc;cursor:pointer}
+.panel .channel-choices input[type="checkbox"]:checked{background:linear-gradient(#a44755,#782534);border-color:#782534;position:relative}
+.panel .channel-choices input[type="checkbox"]:checked:after{content:"";position:absolute;left:6px;top:2px;width:5px;height:10px;
+  border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.panel .channel-choices label{display:inline-flex;align-items:center;gap:5px;cursor:pointer;margin:0;min-height:34px}
+button:focus-visible,.panel .channel-choices input:focus-visible{outline:3px solid #b76a79;outline-offset:3px}
+@media(prefers-reduced-motion:reduce){button:where(:not(#navBackdrop)):hover,button:where(:not(#navBackdrop)):active{transform:none}}
