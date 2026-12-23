@@ -1,7 +1,7 @@
 (() => {
   const groups=[
     ['工作空间',['营销总览','内容创作','图片创作','视频生成','参考内容创作','数字人口播','数字人直播']],
-    ['推广运营',['国内推广矩阵','推广排期','AI 独立站','AI SEO','AI GEO','海外推广接口']],
+    ['推广运营',['推广中心']],
     ['客户业务',['AI 线索获客','AI 智能客服','客户管理','客户跟进','效果分析']],
     ['工作区设置',['模型与技能','API 接口']]
   ];
@@ -30,7 +30,9 @@
   const icon=n=>'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+(symbols[n]||'M12 3l8 5v8l-8 5-8-5V8z M8 12h8')+'" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/></svg>';
   const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   function navigation(pages,active){
-    return '<div class="nav-caption">工作站导航</div>'+groups.map(([group,items])=>'<div class="nav-group"><div class="nav-label">'+group+'</div>'+items.filter(p=>pages.includes(p)).map(p=>'<button class="'+(p===active?'active':'')+'" data-action="page" data-value="'+p+'" aria-current="'+(p===active?'page':'false')+'">'+icon(p)+'<span>'+p+'</span></button>').join('')+'</div>').join('');
+    const promotion=['推广中心','国内推广矩阵','推广排期','AI 独立站','AI SEO','AI GEO','海外推广接口'];
+    const current=promotion.includes(active)?'推广中心':active;
+    return '<div class="nav-caption">工作站导航</div>'+groups.map(([group,items])=>'<div class="nav-group"><div class="nav-label">'+group+'</div>'+items.filter(p=>pages.includes(p)).map(p=>'<button class="'+(p===current?'active':'')+'" data-action="page" data-value="'+p+'" aria-current="'+(p===current?'page':'false')+'">'+icon(p==='推广中心'?'国内推广矩阵':p)+'<span>'+p+'</span></button>').join('')+'</div>').join('');
   }
   function cable(){
     let strands='';
@@ -168,7 +170,7 @@
   search?.addEventListener('input',()=>{
     const q=search.value.trim().toLowerCase();
     if(!q){closeSearch();return}
-    const pages=groups.flatMap(g=>g[1]).filter(p=>p.toLowerCase().includes(q));
+    const pages=[...new Set([...groups.flatMap(g=>g[1]),'国内推广矩阵','推广排期','AI 独立站','AI SEO','AI GEO','海外推广接口'])].filter(p=>p.toLowerCase().includes(q));
     results.innerHTML=pages.length?pages.map(p=>'<button data-action="page" data-value="'+esc(p)+'">'+esc(p)+'</button>').join(''):'<small>没有匹配的工作区</small>';
     results.hidden=false;
   });
