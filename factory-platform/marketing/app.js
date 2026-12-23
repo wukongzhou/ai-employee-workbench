@@ -13,7 +13,7 @@
     ['产品文案','根据产品资料生成推广文案'],['短视频脚本','生成镜头、画面与旁白'],['渠道改写','适配不同渠道的内容形式'],
     ['品牌审核','检查品牌名称与待核实的表述'],['推广策划','生成阶段目标与内容安排'],['多语言草稿','生成待人工审核的翻译任务']
   ];
-  const pages = ['营销总览','国内推广矩阵','内容创作','推广排期','模型与技能','API 接口','海外推广接口','效果分析'];
+  const pages = ['营销总览','国内推广矩阵','内容创作','推广排期','模型与技能','API 接口','海外推广接口','效果分析','视频生成'];
   const key='nessent-marketing-demo-v1';
   const seed=()=>({drafts:[],queue:[],models:[{name:'GPT 演示模型',type:'模拟'},{name:'Gemini 演示模型',type:'模拟'},{name:'国内模型演示',type:'模拟'}],enabled:[],apis:[]});
   let state;
@@ -51,7 +51,7 @@
         field('产品或主题','topic',input('topic','例如 NESSENT 七类网络线'))+
         field('已核实资料','facts','<textarea id="facts" placeholder="填写产品资料、适用场景和已核实信息"></textarea>')+
         '<div class="actions">'+button('生成模拟草稿','generate')+'</div><div id="result"></div>');
-      h+=panel('已保存草稿',state.drafts.length?state.drafts.map((d,i)=>'<div class="record"><b>'+esc(d.topic)+'</b><small>'+esc(d.channel)+' · '+esc(d.skill)+'</small><div class="actions">'+button('查看 / 编辑','edit',String(i),true)+button('加入排期','schedule',String(i),true)+'</div></div>').join(''):'<p class="muted">暂无草稿</p>');
+      h+=panel('已保存草稿',state.drafts.length?state.drafts.map((d,i)=>'<div class="record"><b>'+esc(d.topic)+'</b><small>'+esc(d.channel)+' · '+esc(d.skill)+'</small><div class="actions">'+button('查看 / 编辑','edit',String(i),true)+button('加入排期','schedule',String(i),true)+button('生成视频','video-draft',String(i),true)+'</div></div>').join(''):'<p class="muted">暂无草稿</p>');
     } else if(page===pages[3]){
       h=hero(page,'管理待审核、待发布和人工记录的演示任务。');
       h+=panel('推广任务',state.queue.length?state.queue.map((q,i)=>'<div class="record"><b>'+esc(q.topic)+'</b><small>'+esc(q.channel)+' · '+esc(q.date)+' · '+esc(q.status)+'</small><div class="actions">'+(q.status==='待审核'?button('标记审核通过','approve',String(i),true):q.status==='待发布'?button('记录模拟发布','publish',String(i),true):'')+button('取消任务','cancel',String(i),true)+'</div></div>').join(''):'<p>请在内容创作中保存草稿并加入排期。</p>'+button('前往内容创作','page',pages[2]));
@@ -69,6 +69,8 @@
     } else if(page===pages[6]){
       h=hero(page,'海外渠道预留入口，后续接入各平台正式接口。');
       h+=panel('海外渠道', '<div class="grid">'+overseas.map(c=>'<div class="tile"><strong>'+esc(c[0])+'</strong><small>'+esc(c[1])+' · 待接入</small>'+button('创建草稿','overseas',c[0],true)+'</div>').join('')+'</div>');
+    } else if(page===pages[8]){
+      h=hero(page,'选择内容和视频模型，生成可预览的视频。')+window.NessentVideo.render(state.drafts);
     } else {
       h=hero(page,'查看模拟推广效果和本地任务统计。');
       h+=panel('示例效果数据','<p class="muted">下列为固定模拟数据，仅用于演示。</p>'+channels.slice(0,6).map((c,i)=>'<div class="record"><div class="row"><b>'+esc(c[0])+'</b><span>'+[12400,9800,18600,6300,11200,7400][i].toLocaleString()+' 次曝光</span></div><div style="height:8px;background:#eee;border-radius:8px"><div style="height:100%;background:#89282f;border-radius:8px;width:'+ [67,53,100,34,60,40][i] +'%"></div></div></div>').join(''));
@@ -87,6 +89,7 @@
     if(a==='page')return show(v);
     if(a==='channel'){show(pages[2]);document.getElementById('channel').value=channels[i][0];return}
     if(a==='overseas'){show(pages[2]);document.getElementById('channel').value=v;return}
+    if(a==='video-draft'){show(pages[8]);window.NessentVideo.select(i);return}
     if(a==='generate'){
       const topic=val('topic');if(!topic)return notify('请填写产品或主题');
       const channel=val('channel'),model=val('model'),skill=val('skill'),facts=val('facts')||'产品规格与性能资料待确认';
