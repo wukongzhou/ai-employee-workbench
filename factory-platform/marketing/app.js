@@ -36,10 +36,7 @@
     nav.innerHTML=window.NessentWorkspace.navigation(pages,page);
     let h='';
     if(page===pages[0]){
-      h=window.NessentWorkspace.home();
-      h+=panel('工作区概览','<div class="grid">'+[['国内渠道',channels.length],['内容草稿',state.drafts.length],['推广任务',state.queue.length],['海外接口',overseas.length]].map(x=>'<div class="tile"><small>'+x[0]+'</small><strong style="font-size:28px">'+x[1]+'</strong></div>').join('')+'</div>');
-      h+=panel('演示快捷入口','<div class="actions">'+pages.slice(1).map(p=>button(p,'page',p,true)).join('')+'</div>');
-      h+=panel('演示说明','<p class="muted">本工作站使用模拟渠道、模型和效果数据。生成、排期和发布记录保存在当前浏览器，不会向第三方平台发送内容。</p>'+button('重置演示数据','reset','',true));
+      h=window.NessentWorkspace.home(state);
     } else if(page===pages[1]){
       h=hero(page,'覆盖国内主要内容与搜索渠道，按渠道准备推广素材。');
       h+=panel('渠道矩阵','<div class="grid">'+channels.map((c,i)=>'<div class="tile"><strong>'+esc(c[0])+'</strong><small>'+esc(c[1])+' · '+esc(c[2])+'</small><div class="actions">'+button('创建内容','channel',String(i),true)+'</div></div>').join('')+'</div>');
@@ -78,7 +75,7 @@
       h+=panel('示例效果数据','<p class="muted">下列为固定模拟数据，仅用于演示。</p>'+channels.slice(0,6).map((c,i)=>'<div class="record"><div class="row"><b>'+esc(c[0])+'</b><span>'+[12400,9800,18600,6300,11200,7400][i].toLocaleString()+' 次曝光</span></div><div style="height:8px;background:#eee;border-radius:8px"><div style="height:100%;background:#89282f;border-radius:8px;width:'+ [67,53,100,34,60,40][i] +'%"></div></div></div>').join(''));
       h+=panel('本地任务统计','<p>草稿 '+state.drafts.length+' · 排期 '+state.queue.length+' · 已模拟发布 '+state.queue.filter(q=>q.status==='已模拟发布').length+'</p>');
     }
-    main.innerHTML=h;
+    main.innerHTML='<div class="workspace-breadcrumb"><span>工作空间</span><b>›</b><strong>'+esc(page)+'</strong></div>'+h;
   }
   let current=null;
   function draftEditor(d){

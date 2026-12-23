@@ -10,11 +10,18 @@
 <link rel="manifest" href="manifest.webmanifest">
 </head>
 <body>
-<header><div class="brand-lockup"><strong>NESSENT 奈施特</strong><small>企业营销工作空间</small></div><span class="badge">演示工作区</span></header>
+<header>
+  <div class="brand-lockup"><button id="mobileNavToggle" aria-label="打开工作区导航" aria-expanded="false">☰</button><strong>NESSENT</strong><span class="brand-cn">奈施特</span><i></i><small>营销工作站</small></div>
+  <div class="header-tools">
+    <div class="search-wrap"><label class="search-box"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><input id="workspaceSearch" placeholder="搜索工作区" autocomplete="off" aria-label="搜索工作区"><kbd>⌘ K</kbd></label><div id="searchResults" hidden></div></div>
+    <span class="workspace-status"><i></i> 演示工作区</span>
+  </div>
+</header>
 <div class="layout">
 <nav id="navigation" aria-label="工作站导航"></nav>
 <main id="main"></main>
 </div>
+<button id="navBackdrop" aria-label="关闭工作区导航" hidden></button>
 <div id="message" role="status"></div>
 <script src="workspace.js"></script>
 <script src="video.js"></script>

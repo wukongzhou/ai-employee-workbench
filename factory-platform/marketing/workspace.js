@@ -13,7 +13,19 @@
     '国内推广矩阵':'M12 3v6 M4 15v-4h16v4 M2 16h5v5H2z M9 16h6v5H9z M17 16h5v5h-5z',
     'AI 独立站':'M3 4h18v16H3z M3 9h18 M7 6h1',
     '客户管理':'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8 M4 21v-2a8 8 0 0 1 16 0v2',
-    '效果分析':'M3 21h18 M6 17v-5 M12 17V7 M18 17V3'
+    '效果分析':'M3 21h18 M6 17v-5 M12 17V7 M18 17V3',
+    'AI SEO':'M10 17a7 7 0 1 1 0-14 7 7 0 0 1 0 14 M15 15l6 6',
+    'AI GEO':'M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20 M2 12h20 M12 2c-6 5-6 15 0 20 6-5 6-15 0-20',
+    '推广排期':'M4 5h16v16H4z M4 10h16 M8 2v6 M16 2v6',
+    'AI 线索获客':'M4 4h16l-6 8v7l-4 2v-9z',
+    'AI 智能客服':'M3 4h18v13H9l-5 4v-4H3z M7 9h10 M7 12h6',
+    '客户跟进':'M5 3h14v18H5z M8 8h8 M8 12h8 M8 16h5',
+    '模型与技能':'M12 2l9 5v10l-9 5-9-5V7z M3 7l9 5 9-5 M12 12v10',
+    'API 接口':'M8 7l-5 5 5 5 M16 7l5 5-5 5 M14 4l-4 16',
+    '海外推广接口':'M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20 M2 12h20 M12 2c-6 5-6 15 0 20 6-5 6-15 0-20',
+    '参考内容创作':'M7 3h13v15H7z M4 6H3v15h13v-1 M10 8h7 M10 12h7',
+    '数字人口播':'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8 M4 21c0-9 16-9 16 0',
+    '数字人直播':'M8 8a6 6 0 0 0 0 8 M16 8a6 6 0 0 1 0 8 M5 5a10 10 0 0 0 0 14 M19 5a10 10 0 0 1 0 14 M12 10v4'
   };
   const icon=n=>'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+(symbols[n]||'M12 3l8 5v8l-8 5-8-5V8z M8 12h8')+'" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/></svg>';
   const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -32,10 +44,26 @@
     }
     return '<svg class="cable-art" viewBox="0 0 420 280" aria-hidden="true"><defs><linearGradient id="copper" x2="1" y2="1"><stop stop-color="#f4d0a0"/><stop offset=".48" stop-color="#ba7540"/><stop offset="1" stop-color="#754122"/></linearGradient><linearGradient id="sheath"><stop stop-color="#777477"/><stop offset=".45" stop-color="#28262a"/><stop offset="1" stop-color="#151317"/></linearGradient></defs><g transform="translate(17 0) rotate(-19 190 140)"><path d="M155 55L348 55Q391 60 391 140T348 225H155Z" fill="url(#sheath)" stroke="#8c7772"/><ellipse cx="155" cy="140" rx="85" ry="85" fill="#3d2927" stroke="#b59676" stroke-width="5"/><circle cx="155" cy="140" r="75" fill="#4a3026" stroke="#6c4631" stroke-width="4"/>'+strands+'</g></svg>';
   }
-  function home(){
+  function toolArt(type){
+    const art=[
+      '<g transform="rotate(-12 42 42)"><rect x="12" y="10" width="51" height="62" rx="7" fill="#ca7980"/><rect x="15" y="7" width="51" height="62" rx="7" fill="url(#g0)" stroke="#e2b4b7"/><path d="M25 23h29M25 31h29M25 39h21M25 47h24" stroke="#a44854" stroke-width="3" stroke-linecap="round"/></g>',
+      '<g transform="rotate(10 42 42)"><rect x="9" y="17" width="63" height="49" rx="7" fill="#8a83b9"/><rect x="9" y="13" width="63" height="49" rx="7" fill="url(#g1)" stroke="#bcb5e0"/><circle cx="53" cy="28" r="6" fill="#9b8fce"/><path d="m16 53 15-20 12 14 8-9 15 15Z" fill="#8b7cb9"/></g>',
+      '<g transform="rotate(-9 42 42)"><rect x="11" y="15" width="62" height="51" rx="9" fill="#d79369"/><rect x="11" y="11" width="62" height="51" rx="9" fill="url(#g2)" stroke="#e5b38c"/><circle cx="42" cy="36" r="16" fill="#b76b45"/><path d="m38 27 15 9-15 9Z" fill="#fff1db"/></g>',
+      '<g transform="rotate(8 42 42)"><rect x="8" y="13" width="67" height="52" rx="7" fill="#6c94ad"/><rect x="8" y="9" width="67" height="52" rx="7" fill="url(#g3)" stroke="#a5c3d5"/><path d="M9 21h65" stroke="#7097b0" stroke-width="2"/><circle cx="16" cy="15" r="2" fill="#6c94ad"/><circle cx="22" cy="15" r="2" fill="#6c94ad"/><path d="M21 33h37M21 41h28M21 49h19" stroke="#7097b0" stroke-width="3" stroke-linecap="round"/></g>'
+    ];
+    const colors=[['#fff2f1','#eab1b6'],['#f5efff','#bdb0e5'],['#fff3dc','#eab58b'],['#e8f4fa','#a8c9df']];
+    const c=colors[type];
+    return '<svg class="tool-art" viewBox="0 0 84 80" aria-hidden="true"><defs><linearGradient id="g'+type+'" x2=".8" y2="1"><stop stop-color="'+c[0]+'"/><stop offset="1" stop-color="'+c[1]+'"/></linearGradient></defs>'+art[type]+'</svg>';
+  }
+  function home(state){
+    const tools=[['内容创作','产品文案与渠道草稿'],['图片创作','制作产品宣传示意图'],['视频生成','从草稿创建视频'],['AI 独立站','准备产品站点草稿']];
     const suggestions=['为七类网络线生成短视频','创建英文产品独立站','整理客户询盘并准备回复'];
-    return '<section class="command-stage"><div class="command-copy"><div class="stage-label"><i></i> 数字员工工作台</div><h1>今天需要推广什么？</h1><p>描述目标，选择数字员工，准备内容与下一步任务。</p></div><div class="art-wrap">'+cable()+'</div><div class="command-box"><label for="botRequest">向数字员工提出需求</label><textarea id="botRequest" placeholder="例如，为奈施特七类网络线准备一条面向工程采购的短视频"></textarea><div class="row"><span class="muted">任务将进入对应工作区</span><button data-action="bot-task">开始处理</button></div></div></section>'+
-      '<section class="quick-work"><div class="section-line"><h2>快捷任务</h2><span>选择示例后开始处理</span></div><div class="quick-grid">'+suggestions.map((s,i)=>'<button class="quick-task" data-action="suggest-task" data-value="'+esc(s)+'">'+icon(['视频生成','AI 独立站','客户管理'][i])+'<b>'+esc(s)+'</b><small>填入任务</small></button>').join('')+'</div></section>';
+    const recent=state.drafts.slice(-3).reverse();
+    return '<section class="new-hero"><div class="new-hero-copy"><div class="hero-badge"><span>✦</span> 数字员工工作台</div><h1>让产品内容，走向更多渠道</h1><p>从产品资料出发，创作内容、规划推广，管理每一次客户跟进。</p></div><img class="ribbon-art" src="ribbon-art.webp" alt=""></section>'+
+      '<section class="task-compose"><div class="compose-heading"><span class="compose-icon">✦</span><div><b>交给数字员工</b><small>描述你的业务目标，进入对应工作区</small></div></div><label class="sr-only" for="botRequest">业务需求</label><textarea id="botRequest" placeholder="例如，为奈施特七类网络线准备一条面向工程采购的短视频"></textarea><div class="compose-footer"><div class="suggestion-list">'+suggestions.map(s=>'<button class="suggestion" data-action="suggest-task" data-value="'+esc(s)+'">'+esc(s)+'</button>').join('')+'</div><button class="primary-action" data-action="bot-task">开始处理 <span>↗</span></button></div></section>'+
+      '<section class="tool-section"><div class="section-line"><h2>创作工具</h2><button class="text-action" data-action="page" data-value="国内推广矩阵">推广矩阵 ›</button></div><div class="tool-grid">'+tools.map(([name,desc],i)=>'<button class="tool-card tool-'+i+'" data-action="page" data-value="'+name+'"><div><b>'+name+'</b><small>'+desc+'</small></div>'+toolArt(i)+'</button>').join('')+'</div></section>'+
+      '<section class="recent-panel"><div class="section-line"><h2>最近内容</h2><button class="text-action" data-action="page" data-value="内容创作">查看草稿 ›</button></div>'+
+      (recent.length?recent.map(d=>'<div class="recent-row"><span class="recent-dot"></span><b>'+esc(d.topic)+'</b><small>'+esc(d.channel)+'</small></div>').join(''):'<div class="empty-recent"><span class="empty-icon">'+icon('内容创作')+'</span><div><b>还没有保存的内容</b><small>创建草稿后，可在这里继续工作。</small></div><button class="secondary" data-action="page" data-value="内容创作">创建草稿</button></div>')+'</section>';
   }
   const definitions={
     'AI 独立站':['准备产品站点草稿','产品名称与卖点','生成站点预览'],
@@ -128,4 +156,28 @@
     return '内容创作';
   }
   window.NessentWorkspace={navigation,home,render,route};
+  const search=document.getElementById('workspaceSearch'),results=document.getElementById('searchResults');
+  const toggle=document.getElementById('mobileNavToggle'),backdrop=document.getElementById('navBackdrop');
+  function closeNav(){document.body.classList.remove('nav-open');toggle?.setAttribute('aria-expanded','false');backdrop.hidden=true}
+  toggle?.addEventListener('click',()=>{
+    if(document.body.classList.contains('nav-open'))return closeNav();
+    document.body.classList.add('nav-open');toggle.setAttribute('aria-expanded','true');backdrop.hidden=false;
+  });
+  backdrop?.addEventListener('click',closeNav);
+  function closeSearch(){results.hidden=true}
+  search?.addEventListener('input',()=>{
+    const q=search.value.trim().toLowerCase();
+    if(!q){closeSearch();return}
+    const pages=groups.flatMap(g=>g[1]).filter(p=>p.toLowerCase().includes(q));
+    results.innerHTML=pages.length?pages.map(p=>'<button data-action="page" data-value="'+esc(p)+'">'+esc(p)+'</button>').join(''):'<small>没有匹配的工作区</small>';
+    results.hidden=false;
+  });
+  document.addEventListener('keydown',e=>{
+    if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();search.focus()}
+    if(e.key==='Escape'){closeSearch();search.blur();closeNav()}
+  });
+  document.addEventListener('click',e=>{
+    if(e.target.closest('#navigation button, #searchResults button'))closeNav();
+    if(!e.target.closest('.search-wrap')||e.target.closest('#searchResults button')){closeSearch();search.value=''}
+  });
 })();
