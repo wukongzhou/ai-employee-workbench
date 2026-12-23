@@ -1,4 +1,11 @@
 :root{font-family:Inter,"PingFang SC","Microsoft YaHei",system-ui,sans-serif;color:#242831;background:#f5f6f8;--red:#862b39;--red-dark:#6e2330;--muted:#697180;--line:#e1e4e9;--surface:#f5f6f8;--ink:#242831}
+.promotion-tabs{display:flex;gap:6px;overflow-x:auto;padding:5px 0 14px;margin-bottom:6px;scrollbar-width:thin}
+.promotion-tabs button{flex:none;min-height:36px;padding:6px 13px;border:1px solid var(--line);background:#fff;color:var(--muted);border-radius:20px;font-weight:600}
+.promotion-tabs button.selected{background:var(--red);border-color:var(--red);color:#fff}
+.channel-choices{border:1px solid var(--line);border-radius:10px;margin:16px 0 0;padding:10px;display:flex;flex-wrap:wrap;gap:6px 14px}
+.channel-choices legend{font-weight:650;padding:0 4px}.channel-choices label{display:flex;align-items:center;gap:4px;margin:0;font-weight:500;min-height:34px}
+.channel-choices input{width:17px;height:17px;min-height:0;accent-color:var(--red)}
+.quick-stats{display:flex;gap:12px;flex-wrap:wrap}.quick-stats span{background:#f8e9ed;border-radius:9px;padding:8px 13px}.quick-stats b{color:var(--red)}
 *{box-sizing:border-box}
 body{margin:0;background:var(--surface);color:var(--ink);font-size:14px;line-height:1.55}
 header{height:68px;position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 26px;background:#fff;border-bottom:1px solid var(--line)}
